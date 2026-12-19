@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Liotto — Mukammal Qahva Tajribasi</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Plus Jakarta Sans) -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            50: '#fdf8f5',
+                            100: '#f2e8e1',
+                            200: '#e6d3c4',
+                            300: '#d4b59d',
+                            400: '#c09274',
+                            500: '#ab7351',
+                            600: '#945b41',
+                            700: '#7a4735',
+                            800: '#633b2f',
+                            900: '#3c231c',
+                            950: '#1c0f0c',
+                        },
+                        amberGold: '#d4a373'
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Maxsus Glassmorphism Uslublari */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        
+        .glass-card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-card-hover:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(212, 163, 115, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .glass-btn:hover {
+            background: rgba(212, 163, 115, 0.25);
+            border-color: #d4a373;
+            box-shadow: 0 0 25px rgba(212, 163, 115, 0.3);
+        }
+
+        .glass-nav {
+            background: rgba(28, 15, 12, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1c0f0c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #633b2f;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ab7351;
+        }
+    </style>
+</head>
+<body class="bg-[#120907] text-stone-100 font-sans selection:bg-amberGold selection:text-coffee-950 overflow-x-hidden">
+
+    <!-- NAVIGATSIYA (NAVBAR) -->
+    <header class="fixed top-0 left-0 w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-amberGold group-hover:rotate-12 transition-transform duration-300">
+                    <i class="fa-solid font-bold fa-mug-hot text-xl"></i>
+                </div>
+                <span class="text-2xl font-extrabold tracking-wider bg-gradient-to-r from-white via-stone-200 to-amberGold bg-clip-text text-transparent">
+                    COFFEE LIOTTO
+                </span>
+            </a>
+
+            <!-- Desktop Nav Linklar -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#hero" class="text-sm font-medium hover:text-amberGold transition-colors">Bosh sahifa</a>
+                <a href="#about" class="text-sm font-medium text-stone-300 hover:text-amberGold transition-colors">Biz haqimizda</a>
+                <a href="#menu" class="text-sm font-medium text-stone-300 hover:text-amberGold transition-colors">Menyu</a>
+                <a href="#stats" class="text-sm font-medium text-stone-300 hover:text-amberGold transition-colors">Natijalar</a>
+                <a href="#contact" class="text-sm font-medium text-stone-300 hover:text-amberGold transition-colors">Aloqa</a>
+            </nav>
+
+            <!-- Tugma -->
+            <div class="hidden md:flex items-center">
+                <a href="#menu" class="glass-btn px-5 py-2.5 rounded-full text-sm font-semibold tracking-wide text-white flex items-center gap-2">
+                    <i class="fa-solid fa-basket-shopping text-amberGold"></i> Buyurtma berish
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger Btn -->
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-stone-200 hover:text-amberGold focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-card border-t border-white/10 px-4 pt-4 pb-6 space-y-3">
+            <a href="#hero" class="mobile-link block py-2 text-stone-200 hover:text-amberGold text-base font-medium">Bosh sahifa</a>
+            <a href="#about" class="mobile-link block py-2 text-stone-200 hover:text-amberGold text-base font-medium">Biz haqimizda</a>
+            <a href="#menu" class="mobile-link block py-2 text-stone-200 hover:text-amberGold text-base font-medium">Menyu</a>
+            <a href="#stats" class="mobile-link block py-2 text-stone-200 hover:text-amberGold text-base font-medium">Natijalar</a>
+            <a href="#contact" class="mobile-link block py-2 text-stone-200 hover:text-amberGold text-base font-medium">Aloqa</a>
+            <a href="#menu" class="mobile-link block glass-btn text-center py-3 rounded-xl text-white font-semibold">
+                Buyurtma berish
+            </a>
+        </div>
+    </header>
+
+    <!-- 1. HERO BO'LIMI -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden">
+        <!-- Orqa fon rasmi va qorong'ulashtirish -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=1920&auto=format&fit=crop" 
+                 alt="Coffee Liotto Interior" 
+                 class="w-full h-full object-cover object-center opacity-30">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#120907] via-[#120907]/80 to-transparent"></div>
+            <div class="absolute inset-0 bg-radial-gradient from-transparent via-[#120907]/50 to-[#120907]"></div>
+        </div>
+
+        <!-- Yumshoq nur effektlari -->
+        <div class="absolute top-1/4 left-10 w-72 h-72 bg-coffee-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-amberGold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-amberGold text-sm font-medium mb-8">
+                <i class="fa-solid fa-sparkles"></i> High-End Coffee Experience
+            </div>
+            
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+                Har bir qultumda <br class="hidden sm:inline"> 
+                <span class="bg-gradient-to-r from-amberGold via-coffee-300 to-white bg-clip-text text-transparent">
+                    mukammal ta'm va mehr
+                </span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-stone-300 text-lg sm:text-xl font-light mb-10 leading-relaxed">
+                Coffee Liotto — dunyoning eng saralangan qahva donalari va professional barmenlarimiz tomonidan tayyorlanadigan betakror ichimliklar maskani.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+                <a href="#menu" class="w-full sm:w-auto glass-btn px-8 py-4 rounded-full text-base font-bold text-white flex items-center justify-center gap-3 group">
+                    Menyuni ko'rish
+                    <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform text-amberGold"></i>
+                </a>
+                <a href="#contact" class="w-full sm:w-auto glass-btn px-8 py-4 rounded-full text-base font-semibold text-stone-300 hover:text-white flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-location-dot text-amberGold"></i> Manzilimiz
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. BIZ HAQIMIZDA (ABOUT) BO'LIMI -->
+    <section id="about" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Rasm bloki (Glassramka bilan) -->
+                <div class="relative group">
+                    <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-amberGold/30 to-coffee-600/30 blur-xl opacity-50 group-hover:opacity-100 transition duration-1000"></div>
+                    <div class="relative rounded-3xl overflow-hidden glass-card p-3">
+                        <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Coffee Roasting" 
+                             class="rounded-2xl w-full h-[400px] sm:h-[480px] object-cover">
+                    </div>
+                </div>
+
+                <!-- Matn bloki -->
+                <div class="space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-card text-amberGold text-xs font-semibold uppercase tracking-widest">
+                        Bizning hikoya
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight">
+                        San'at darajasiga ko'tarilgan <span class="text-amberGold">Qahva Madaniyati</span>
+                    </h2>
+                    <p class="text-stone-300 leading-relaxed text-base">
+                        2020-yilda asos solingan "Coffee Liotto" shunchaki qahvaxona emas. Bu — samimiy suhbatlar, yangi g'oyalar va unutilmas lahzalar yaratiladigan maskandir.
+                    </p>
+                    <p class="text-stone-400 leading-relaxed text-sm">
+                        Biz faqatgina Arabica va Robusta navlarining eng yuqori sifatli donalarini tanlab olamiz. Har bir stakan qahva – aniq harorat, mukammal bosim va cheksiz mehr natijasidir.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <div class="glass-card p-4 rounded-2xl flex items-center gap-3">
+                            <i class="fa-solid fa-award text-2xl text-amberGold"></i>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm">Premial Sifat</h4>
+                                <p class="text-xs text-stone-400">100% Organik donalar</p>
+                            </div>
+                        </div>
+                        <div class="glass-card p-4 rounded-2xl flex items-center gap-3">
+                            <i class="fa-solid fa-heart text-2xl text-amberGold"></i>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm">Shinam Muhit</h4>
+                                <p class="text-xs text-stone-400">Zamonaviy va qulay</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. STATISTIKA BO'LIMI (COUNT-UP ANIMATSIYA BILAN) -->
+    <section id="stats" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Raqamlarda Coffee Liotto</h2>
+                <div class="w-16 h-1 bg-amberGold mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Stat Card 1 -->
+                <div class="glass-card glass-card-hover p-8 rounded-3xl text-center flex flex-col items-center justify-center">
+                    <div class="w-14 h-14 rounded-2xl bg-amberGold/10 flex items-center justify-center text-amberGold text-2xl mb-4">
+                        <i class="fa-solid fa-mug-saucer"></i>
+                    </div>
+                    <div class="text-3xl sm:text-5xl font-extrabold text-white mb-2 flex items-center justify-center">
+                        <span class="counter" data-target="150000">0</span>+
+                    </div>
+                    <p class="text-stone-400 text-sm font-medium">Sotilgan qahvalar</p>
+                </div>
+
+                <!-- Stat Card 2 -->
+                <div class="glass-card glass-card-hover p-8 rounded-3xl text-center flex flex-col items-center justify-center">
+                    <div class="w-14 h-14 rounded-2xl bg-amberGold/10 flex items-center justify-center text-amberGold text-2xl mb-4">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="text-3xl sm:text-5xl font-extrabold text-white mb-2 flex items-center justify-center">
+                        <span class="counter" data-target="12500">0</span>+
+                    </div>
+                    <p class="text-stone-400 text-sm font-medium">Doimiy mijozlar</p>
+                </div>
+
+                <!-- Stat Card 3 -->
+                <div class="glass-card glass-card-hover p-8 rounded-3xl text-center flex flex-col items-center justify-center">
+                    <div class="w-14 h-14 rounded-2xl bg-amberGold/10 flex items-center justify-center text-amberGold text-2xl mb-4">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                    <div class="text-3xl sm:text-5xl font-extrabold text-white mb-2 flex items-center justify-center">
+                        <span class="counter" data-target="8">0</span>
+                    </div>
+                    <p class="text-stone-400 text-sm font-medium">Shahar bo'ylab filiallar</p>
+                </div>
+
+                <!-- Stat Card 4 -->
+                <div class="glass-card glass-card-hover p-8 rounded-3xl text-center flex flex-col items-center justify-center">
+                    <div class="w-14 h-14 rounded-2xl bg-amberGold/10 flex items-center justify-center text-amberGold text-2xl mb-4">
+                        <i class="fa-solid fa-blender"></i>
+                    </div>
+                    <div class="text-3xl sm:text-5xl font-extrabold text-white mb-2 flex items-center justify-center">
+                        <span class="counter" data-target="35">0</span>+
+                    </div>
+                    <p class="text-stone-400 text-sm font-medium">Qahva turlari</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. MENYU BO'LIMI -->
+    <section id="menu" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-amberGold text-xs font-semibold uppercase tracking-widest glass-card px-3 py-1 rounded-full">
+                    Bizning Menyu
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-4">Mashhur Ichimliklar va Shirinliklar</h2>
+                <p class="text-stone-400 mt-2 text-sm sm:text-base">Har bir taklifimiz o'zgacha did va nazokat bilan tayyorlanadi.</p>
+            </div>
+
+            <!-- Kartochkalar Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Card 1 -->
+                <div class="glass-card glass-card-hover rounded-3xl overflow-hidden group">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?q=80&w=800&auto=format&fit=crop" 
+                             alt="Espresso" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-coffee-950/80 backdrop-blur-md text-amberGold px-3 py-1 rounded-full text-sm font-bold border border-white/10">
+                            22 000 UZS
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Classic Espresso</h3>
+                        <p class="text-stone-400 text-sm mb-4">To'yingan ta'm, quyuq krem va haqiqiy qahva xushbo'yligi.</p>
+                        <div class="flex items-center justify-between border-t border-white/10 pt-4">
+                            <span class="text-xs text-amberGold font-medium"><i class="fa-solid fa-fire-flame-curved mr-1"></i> Issiq ichimlik</span>
+                            <button class="glass-btn px-4 py-1.5 rounded-full text-xs font-semibold text-white">Buyurtma</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card glass-card-hover rounded-3xl overflow-hidden group">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?q=80&w=800&auto=format&fit=crop" 
+                             alt="Cappuccino" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-coffee-950/80 backdrop-blur-md text-amberGold px-3 py-1 rounded-full text-sm font-bold border border-white/10">
+                            28 000 UZS
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Liotto Cappuccino</h3>
+                        <p class="text-stone-400 text-sm mb-4">Mayin sut ko'pigi va boy espresso aralashmasi.</p>
+                        <div class="flex items-center justify-between border-t border-white/10 pt-4">
+                            <span class="text-xs text-amberGold font-medium"><i class="fa-solid fa-star mr-1"></i> Xit savdo</span>
+                            <button class="glass-btn px-4 py-1.5 rounded-full text-xs font-semibold text-white">Buyurtma</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card glass-card-hover rounded-3xl overflow-hidden group">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=800&auto=format&fit=crop" 
+                             alt="Caramel Macchiato" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-coffee-950/80 backdrop-blur-md text-amberGold px-3 py-1 rounded-full text-sm font-bold border border-white/10">
+                            34 000 UZS
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Caramel Macchiato</h3>
+                        <p class="text-stone-400 text-sm mb-4">Vanil sirobi, qaymoqli sut va karamel bilan boyitilgan espresso.</p>
+                        <div class="flex items-center justify-between border-t border-white/10 pt-4">
+                            <span class="text-xs text-amberGold font-medium"><i class="fa-solid fa-heart mr-1"></i> Shirin</span>
+                            <button class="glass-btn px-4 py-1.5 rounded-full text-xs font-semibold text-white">Buyurtma</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-card glass-card-hover rounded-3xl overflow-hidden group">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?q=80&w=800&auto=format&fit=crop" 
+                             alt="Iced Latte" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-coffee-950/80 backdrop-blur-md text-amberGold px-3 py-1 rounded-full text-sm font-bold border border-white/10">
+                            30 000 UZS
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Iced Spanish Latte</h3>
